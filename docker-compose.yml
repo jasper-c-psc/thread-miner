@@ -1,0 +1,57 @@
+# Local voice-of-customer stack. No paid APIs.
+# First run, after the containers are healthy:
+#   docker compose exec ollama ollama pull qwen2.5:7b
+# Ports are bound to localhost. Change the passwords before you publish any port.
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: threadminer
+      POSTGRES_PASSWORD: threadminer
+      POSTGRES_DB: nocodb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U threadminer -d nocodb"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  nocodb:
+    image: nocodb/nocodb:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      NC_DB: "pg://postgres:5432?u=threadminer&p=threadminer&d=nocodb"
+      NC_AUTH_JWT_SECRET: thread-miner-local-only
+      NC_DISABLE_TELEMETRY: "true"
+
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    command: serve
+    ports:
+      - "127.0.0.1:8091:80"
+    environment:
+      NTFY_BASE_URL: http://127.0.0.1:8091
+      NTFY_AUTH_DEFAULT_ACCESS: read-write
+
+volumes:
+  ollama:
+  pgdata:

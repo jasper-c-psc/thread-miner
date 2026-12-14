@@ -1,0 +1,30 @@
+{
+  "name": "thread-miner",
+  "displayName": "Thread Miner",
+  "version": "0.1.0",
+  "description": "Voice-of-customer skills that collect public Reddit and YouTube complaints, cluster them locally, audit a website against the quotes, and implement approved UX fixes.",
+  "author": {
+    "name": "thread-miner"
+  },
+  "license": "MIT",
+  "keywords": [
+    "voice-of-customer",
+    "reddit",
+    "youtube",
+    "ux",
+    "ollama"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

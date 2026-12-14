@@ -1,0 +1,23 @@
+{
+  "name": "thread-miner-marketplace",
+  "description": "Self-hosted catalog for the thread-miner voice-of-customer plugin.",
+  "owner": {
+    "name": "thread-miner"
+  },
+  "plugins": [
+    {
+      "name": "thread-miner",
+      "source": "./",
+      "description": "Collect public Reddit and YouTube complaints, cluster pain points, audit a website, and implement approved UX fixes.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "voice-of-customer",
+        "reddit",
+        "youtube",
+        "ux",
+        "ollama"
+      ]
+    }
+  ]
+}
